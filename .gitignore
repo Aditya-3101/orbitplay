@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .continue
+
+# Bundle analysis report
+/stats.html
