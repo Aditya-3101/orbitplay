@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import {ListPlus, ListVideo,SquarePen} from 'lucide-react'
 import { Link, useNavigate } from 'react-router';
-import { VideoCard_v2 } from '../Main/VideoCard_v2';
-import VideoCard_v2_skeleton from '../Main/VideoCard_v2_skeleton';
-import { emptyArr } from '../../utility/emptyArrays';
+import { VideoCard_v2 } from '../Main/VideoCard_v2.tsx';
+import VideoCard_v2_skeleton from '../Main/VideoCard_v2_skeleton.tsx';
+import { emptyArr } from '../../utility/emptyArrays.ts';
 import { useDispatch, useSelector } from 'react-redux';
 import { openAccountBar,toggleCreatePlaylistOverlay,toggleEditVideoOverlay,toggleDeleteVideoOverlay,toggleVideoVisibility } from '../../app/slices/toggleSlice';
 import {selectedVideo} from '../../app/slices/videoSlice.ts'
-import { RootState } from '../../app/store/store';
+import type { RootState } from '../../app/store/store.ts';
 import { useLocation } from 'react-router';
 import type { VideoType } from "../../types/video.ts";
 import type { GetChannelVideosResponse } from "../../features/Accounts/accounts.types.ts"

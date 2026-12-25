@@ -1,13 +1,13 @@
 import DOMPurify from 'dompurify'
-import { timeAgo } from '../../utility/timeStamp'
+import { timeAgo } from '../../utility/timeStamp.ts'
 import { EllipsisVertical, Heart, Pencil, Trash } from 'lucide-react'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../app/store/store'
-import { api } from '../../api/AxiosInstance'
-import { deletePostById, updateIsLikedBy } from '../../app/slices/postSlice'
-import { messageModal } from '../../app/slices/toggleSlice'
-import { deleteChannelPost, likeChannelPosts } from '../../app/slices/channelSlice'
+import type { AppDispatch, RootState } from '../../app/store/store.ts'
+import { api } from '../../api/AxiosInstance.ts'
+import { deletePostById, updateIsLikedBy } from '../../app/slices/postSlice.ts'
+import { messageModal } from '../../app/slices/toggleSlice.ts'
+import { deleteChannelPost, likeChannelPosts } from '../../app/slices/channelSlice.ts'
 
 interface PostType{
     avatar:string,

@@ -1,6 +1,6 @@
-import React,{useEffect} from 'react'
+import React,{lazy, useEffect} from 'react'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../app/store/store.ts'
+import type { RootState } from '../../app/store/store.ts'
 import { useDispatch } from 'react-redux'
 import {getUserPosts} from '../../app/thunks/postThunk.ts'
 import type { AppDispatch } from "../../app/store/store.ts"
@@ -8,8 +8,9 @@ import { SectionHeader } from '../Header/sectionHeader.tsx'
 import { openAccountBar } from '../../app/slices/toggleSlice.ts'
 import {getSelectedUserPost} from '../../app/slices/postSlice.ts'
 import { ErrorPage } from './ErrorPage.tsx'
-import TextEditor from '../../features/Editor/Editor.tsx'
 import { ShowPosts } from './ShowPosts.tsx'
+
+const TextEditor = lazy(()=>import('../../features/Editor/Editor.tsx'))
 
 interface PostType{
 avatar:string

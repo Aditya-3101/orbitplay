@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../app/store/store.ts'
+import type { AppDispatch, RootState } from '../../app/store/store.ts'
 import { toggleDeleteVideoOverlay } from '../../app/slices/toggleSlice.ts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';

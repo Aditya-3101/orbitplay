@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useSelector,useDispatch } from 'react-redux'
-import { RootState } from '../../app/store/store'
-import { AccountTabs } from './AccountTabs'
+import type { RootState } from '../../app/store/store.ts'
+import { AccountTabs } from './AccountTabs.tsx'
 import type {AppDispatch} from '../../app/store/store.ts';
 import { useParams } from 'react-router';
 import {getChannelDetails,getChannelPlaylist,getChannelPosts} from '../../app/thunks/channelThunk.ts'

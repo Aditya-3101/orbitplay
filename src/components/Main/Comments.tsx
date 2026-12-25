@@ -1,6 +1,6 @@
 import React,{useState,useEffect, useCallback, useRef} from 'react';
 import { useSelector,useDispatch } from 'react-redux';
-import { AppDispatch, RootState } from '../../app/store/store.ts';
+import type{ AppDispatch, RootState } from '../../app/store/store.ts';
 import { useParams } from 'react-router';
 import { SectionHeader } from '../Header/sectionHeader.tsx';
 import {ChevronDown,ChevronUp} from 'lucide-react';

@@ -57,10 +57,10 @@ export const SearchVideos = () =>{
         setSearch('')
     }
       
-    return<div className="relative flex flex-col">
+    return<div data-testid="searchbar" className="relative flex flex-col">
     <form className='relative font-teko flex items-center border border-gray-400 rounded-xl' onSubmit={onSubmit}>
-        <input ref={inputRef} className='w-[80%] md:w-[90%] h-10 p-2 text-gray-200 font-roboto focus:outline-0' title="search-bar" autoFocus={false} autoComplete='off' value={search} onChange={changeHandler} type='search' placeholder='Search anything.....' />
-        <Search className='text-gray-200 w-[20%] md:w-[10%] cursor-pointer' onClick={onSubmit} />
+        <input data-testid="search-input" ref={inputRef} className='w-[80%] md:w-[90%] h-10 p-2 text-gray-200 font-roboto focus:outline-0' title="search-bar" autoFocus={false} autoComplete='off' value={search} onChange={changeHandler} type='search' placeholder='Search anything.....' />
+        <Search data-testid="search-button" className='text-gray-200 w-[20%] md:w-[10%] cursor-pointer' onClick={onSubmit} />
     </form>
     <div className='bg-black my-2 absolute z-10 left-0 right-0 top-full max-h-64 overflow-y-auto no-scrollbar'>
         {((search&&searchSuggestions))&&searchSuggestions.map((par,index)=>{

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { AppDispatch, RootState } from '../../app/store/store.ts'
+import type { AppDispatch, RootState } from '../../app/store/store.ts'
 import { toggleVideoVisibility } from '../../app/slices/toggleSlice.ts';
 import { X } from 'lucide-react';
 import {useToggleVideoPublish} from '../../features/alerts/alerts.queries.ts'

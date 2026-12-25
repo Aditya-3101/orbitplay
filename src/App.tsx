@@ -7,7 +7,7 @@ import {ProtectRoute} from './components/Auth/ProtectRoute.tsx'
 import { PublicRoute } from './components/Auth/PublicRoute.tsx';
 import { refreshUser} from './components/Auth/Refresh.ts'
 import { useDispatch,useSelector } from "react-redux";
-import { RootState } from "./app/store/store.ts";
+import type { RootState } from "./app/store/store.ts";
 import {lazyRetry} from './utility/LazyRetry.ts';
 
 const Player = React.lazy(()=>lazyRetry(()=>import('./components/Main/Player.tsx')));

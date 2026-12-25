@@ -1,8 +1,8 @@
 import React from 'react';
-import { NavLink, useNavigate,Link } from 'react-router';
+import { NavLink, useNavigate,Link } from 'react-router-dom';
 import {ArrowUpFromLine, Menu} from 'lucide-react';
 import { useSelector,useDispatch } from 'react-redux';
-import { RootState } from '../../app/store/store.ts';
+import type { RootState } from '../../app/store/store.ts';
 import {toggleSideBar,openAccountBar} from '../../app/slices/toggleSlice.ts'
 import {clearUser} from '../../app/slices/userSlice.ts'
 import { api } from '../../api/AxiosInstance.ts';
@@ -47,7 +47,7 @@ export const Header:React.FC = () => {
         <p className='hidden cursor-pointer lg:flex md:justify-center' onClick={changeSideBar}><Menu color="gray"/></p>
         <div className='text-gray-200 text-center flex flex-col items-center justify-center'>
         <NavLink  to="/">
-            <img src={Logo} className='object-cover w-[2.2rem] md:w-[2.5rem] lg:w-[3rem] aspect-[8/6]' alt="OrbitPlay Logo" aria-label="orbitplay logo" />
+            <img src={Logo} data-testid="app-logo" className='object-cover w-[2.2rem] md:w-[2.5rem] lg:w-[3rem] aspect-[8/6]' alt="OrbitPlay Logo" aria-label="orbitplay logo" />
         </NavLink>
         </div>
         <SearchVideos/>

@@ -1,7 +1,7 @@
 import React,{useState,useEffect, useCallback, useRef, useMemo} from 'react'
 import { useSelector } from 'react-redux';
 import no_results from '../../assets/no_results.svg';
-import { RootState } from '../../app/store/store.ts';
+import type { RootState } from '../../app/store/store.ts';
 import { SectionHeader } from '../Header/sectionHeader.tsx';
 import { VideoCard_v2 } from '../Main/VideoCard_v2.tsx';
 import VideoCard_v2_skeleton from '../Main/VideoCard_v2_skeleton.tsx';

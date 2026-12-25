@@ -2,7 +2,7 @@ import React,{useEffect, useRef, useState} from 'react';
 import { useParams,useNavigate,Link } from 'react-router-dom';
 import { useSelector,useDispatch, shallowEqual } from 'react-redux';
 import { saveTheVideo } from '../../app/thunks/videothunk.ts';
-import { RootState } from '../../app/store/store.ts';
+import type { RootState } from '../../app/store/store.ts';
 import { Plus } from 'lucide-react';
 import { Comments } from './Comments.tsx';
 import { VideoMenu } from './VideoMenu.tsx';

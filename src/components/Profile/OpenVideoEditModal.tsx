@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react"
-import { toggleEditVideoOverlay } from "../../app/slices/toggleSlice"
+import { toggleEditVideoOverlay } from "../../app/slices/toggleSlice.ts"
 import {useMutation,useQueryClient} from '@tanstack/react-query';
 import { useDispatch, useSelector } from "react-redux"
-import { AppDispatch, RootState } from "../../app/store/store"
+import type { AppDispatch, RootState } from "../../app/store/store.ts"
 import { ImageUp, X } from "lucide-react"
-import { updateVideoDetails } from "../../features/Accounts/accounts.api";
+import { updateVideoDetails } from "../../features/Accounts/accounts.api.ts";
 
 interface selectedDetailType{
     videoTitle:string,

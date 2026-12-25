@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.svg';
 import {useDispatch} from 'react-redux';
 import {addUserDetails} from '../../app/slices/userSlice.ts';
 import { useNavigate,useLocation } from 'react-router';

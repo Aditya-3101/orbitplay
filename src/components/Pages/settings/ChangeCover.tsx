@@ -1,6 +1,6 @@
 import React,{useState,useRef} from 'react';
 import { useSelector,useDispatch } from 'react-redux';
-import { RootState } from '../../../app/store/store.ts';
+import type { RootState } from '../../../app/store/store.ts';
 import { updateUserCover } from '../../../app/slices/userSlice.ts';
 import { api } from '../../../api/AxiosInstance.ts';
 

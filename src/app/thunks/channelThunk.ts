@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { RootState } from "../store/store";
+import type { RootState } from "../store/store.ts";
 import { api } from "../../api/AxiosInstance.ts";
 import { getApiErrorMessage } from "../../utility/axiosError.ts";
 

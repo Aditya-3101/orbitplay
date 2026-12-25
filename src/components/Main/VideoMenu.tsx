@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useState } from 'react'
 import { useParams } from 'react-router';
-import { RootState } from '../../app/store/store.ts';
+import type { RootState } from '../../app/store/store.ts';
 import { useSelector, useDispatch } from 'react-redux';
 import { ChevronDown, ChevronUp, Link, ListPlus, ThumbsUp } from 'lucide-react';
 import {messageModal} from '../../app/slices/toggleSlice.ts'

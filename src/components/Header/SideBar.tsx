@@ -2,7 +2,7 @@ import React,{memo, useMemo} from 'react'
 import {House,CircleUserRound,Tv,History, UserRound,ThumbsUp, Upload, Rss, Cog} from 'lucide-react'
 import { NavLink } from 'react-router'
 import { useSelector } from 'react-redux'
-import { RootState } from '../../app/store/store'
+import type { RootState } from '../../app/store/store.ts'
 
 interface sideBarItemsTypes {
     to:string,

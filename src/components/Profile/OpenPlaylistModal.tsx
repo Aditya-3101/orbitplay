@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { messageModal, toggleCreatePlaylistOverlay } from '../../app/slices/toggleSlice.ts'
-import { AppDispatch, RootState } from '../../app/store/store.ts'
+import type { AppDispatch, RootState } from '../../app/store/store.ts'
 import { getChannelPlaylist } from '../../app/thunks/channelThunk.ts'
 import { api } from '../../api/AxiosInstance.ts'
 

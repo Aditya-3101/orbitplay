@@ -3,7 +3,7 @@ import {Outlet} from 'react-router-dom';
 import {Header} from '../Header/Header.tsx'
 import { SideBar } from "../Header/SideBar.tsx";
 import { useSelector } from "react-redux";
-import { RootState } from "../../app/store/store.ts";
+import type { RootState } from "../../app/store/store.ts";
 import { useHeaderHeight } from "../../hooks/useHeaderHeight.ts";
 
 const MainContainer = memo(({ children }: { children: React.ReactNode }): React.JSX.Element => {

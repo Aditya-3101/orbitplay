@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logo.svg';
 import { X } from 'lucide-react';
 import { Link } from 'react-router';
 import { api } from '../../api/AxiosInstance.ts';

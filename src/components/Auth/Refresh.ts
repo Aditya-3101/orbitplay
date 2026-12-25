@@ -1,5 +1,5 @@
-import { addUserDetails,setAuthLoading } from "../../app/slices/userSlice";
-import { Dispatch, UnknownAction } from "@reduxjs/toolkit";
+import { addUserDetails,setAuthLoading } from "../../app/slices/userSlice.ts";
+import type { Dispatch, UnknownAction } from "@reduxjs/toolkit";
 import { api } from "../../api/AxiosInstance.ts";
 
 export const refreshUser = async (dispatch: Dispatch<UnknownAction>):Promise<void> => {

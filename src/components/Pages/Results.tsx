@@ -1,8 +1,7 @@
 import React,{useCallback, useEffect, useRef, useState} from 'react'
-import { useSearchParams } from 'react-router'
+import { useSearchParams,Link} from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { VideoCard_v2 } from '../Main/VideoCard_v2.tsx'
-import { Link } from 'react-router'
 import {messageModal} from "../../app/slices/toggleSlice.ts"
 import { api } from '../../api/AxiosInstance.ts'
 import VideoCard_v2_skeleton from '../Main/VideoCard_v2_skeleton.tsx'
@@ -83,6 +82,7 @@ const Results = ():React.JSX.Element => {
                     return [...prev, ...filtered];
                 });
                 setLoading(false)
+                console.log("API got hit in results page")
                 setHasmore((req.data.data.limit*req.data.data.page)<req.data.data.allVideoCount)
             }
 
