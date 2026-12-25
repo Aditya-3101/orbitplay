@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toggleVideoPublish } from "./alerts.api";
-import { messageModal } from "../../app/slices/toggleSlice";
+import { toggleVideoPublish } from "./alerts.api.ts";
+import { messageModal } from "../../app/slices/toggleSlice.ts";
 import { useDispatch } from "react-redux";
 import type { InfiniteData } from '@tanstack/react-query';
-import { GetChannelVideosResponse } from "../Accounts/accounts.types";
+import type { GetChannelVideosResponse } from "../Accounts/accounts.types.ts";
 
 export function useToggleVideoPublish() {
     const queryClient = useQueryClient();
