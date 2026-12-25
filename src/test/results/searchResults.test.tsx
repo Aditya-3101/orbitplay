@@ -60,12 +60,28 @@ const mockResponse ={
                     }
 }
 
+const mockErrorResponse ={
+    status: 200,
+    data:{
+        data: {
+            allVideos: [],
+            allVideoCount: 2,
+            page: 1,
+            limit: 10
+            },
+        message: "videos fetched successfully",
+        success: 200
+    }
+}
+
 describe("it should render search results page",()=>{
         beforeEach(()=>{
             vi.clearAllMocks()
             vi.mocked(api.get).mockImplementation((url)=>{
             if(url==="/videos?query=cat&page=1"){
                 return Promise.resolve(mockResponse)
+            }else if(url==="/videos?query=qwertyuiop&page=1"){
+                return Promise.resolve(mockErrorResponse)
             }
             return Promise.reject(new Error(`Unexpected URL: ${url}`));
         })
@@ -144,5 +160,39 @@ describe("it should render search results page",()=>{
         // const resultVideoTitle = screen.getByTestId("video-result-title")
 
         // expect(await screen.findAllByTestId("video-card-v2")).toBeInTheDocument()
+    })
+
+    it("should show proper result for videos that are not in library",async()=>{
+
+        const user = userEvent.setup();
+
+        const LocationDisplay = () =>{
+            const location = useLocation();
+            
+            return<div data-testid="current-route">
+                {location.pathname}{location.search}
+            </div>
+        }
+
+        render(<Provider store={store}>
+            <MemoryRouter>
+                <Routes>
+                    <Route path="/" element={<Header/>} />
+                    <Route path="/videos/search" element={<Results/>}/>
+                </Routes>
+                <LocationDisplay/>
+            </MemoryRouter>
+        </Provider>)
+
+        const searchInput = screen.getByTestId("search-input");
+        const searchBtn=screen.getByTestId("search-button")
+
+        await user.type(searchInput,"qwertyuiop")
+        expect(searchInput).toHaveValue('qwertyuiop')
+        await user.click(searchBtn)
+        expect(api.get).toHaveBeenCalled();
+        expect(screen.getByTestId("current-route")).toHaveTextContent("/videos/search?q=qwertyuiop")
+
+        expect(await screen.findByText("No Videos found")).toBeInTheDocument()
     })
 })
